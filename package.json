@@ -5,6 +5,10 @@
     "dev": "npm run dev --prefix app",
     "build": "npm run build --prefix app",
     "start": "npm run start --prefix app",
-    "lint": "npm run lint --prefix app"
+    "lint": "npm run lint --prefix app",
+    "deploy": "npm run build --prefix app && npx gh-pages -d app/out -b gh-pages"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
   }
 }

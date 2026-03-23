@@ -1,11 +1,13 @@
 import type { NextConfig } from "next";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH;
+
 const nextConfig: NextConfig = {
   // GitHub Pages only serves static files, so we export the site as HTML/CSS/JS.
   output: "export",
-  // If you deploy to `https://<user>.github.io/<repo>/`, keep basePath in sync with your repo name.
-  basePath: process.env.NEXT_PUBLIC_BASE_PATH || "/eduTexa",
-  assetPrefix: process.env.NEXT_PUBLIC_BASE_PATH || "/eduTexa",
+  // For Vercel/root deployments keep this empty; set NEXT_PUBLIC_BASE_PATH for subpath hosting.
+  basePath,
+  assetPrefix: basePath,
   images: {
     remotePatterns: [
       {
@@ -16,10 +18,6 @@ const nextConfig: NextConfig = {
     ],
     // Static export does not include Next's image optimizer routes.
     unoptimized: true,
-  },
-  /** Browsers request /favicon.ico by default; our icon lives at /icon.jpg (app/icon.jpg). */
-  async rewrites() {
-    return [{ source: "/favicon.ico", destination: "/icon.jpg" }];
   },
 };
 
